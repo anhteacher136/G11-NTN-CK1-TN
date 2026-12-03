@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c2b">
+<title>Luyện đề HK1 · Tiếng Anh 11 Global Success</title>
+<style>
+:root{color-scheme:light;--ink:#142d2b;--muted:#4b6461;--paper:#f4f7f2;--white:#fff;--line:#d4e1d9;--dark:#102c2b;--green:#1d634f;--lime:#def38c;--red:#9b302a;--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;font-weight:700;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible, summary:focus-visible{outline:3px solid #478446;outline-offset:4px}
+header{background:var(--dark);color:#fff}
+.bar{max-width:1152px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;gap:12px;align-items:center;font-weight:800;line-height:1.2}
+.logo{background:var(--lime);color:var(--dark);border-radius:10px;padding:7px 9px;font-size:1.1rem}
+.toolbar{display:flex;gap:8px}
+.toolbar button{color:white;background:#234540;border:1px solid #577771;padding:7px 12px;border-radius:8px;font-size:.9rem}
+main{max-width:1152px;margin:auto;padding:clamp(20px,4vw,48px) 24px 56px}
+h1,h2,p{margin:0}
+.hero{border-radius:26px;background:var(--dark);color:white;padding:clamp(24px,6vw,64px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:390px;height:390px;right:-105px;top:-115px;border:1px solid #658972;border-radius:50%;box-shadow:0 0 0 34px #193a35,0 0 0 35px #658972,0 0 0 68px #193a35,0 0 0 69px #658972;pointer-events:none;opacity:.55}
+.hero>*{position:relative;z-index:1}
+.kicker{color:var(--lime);font-weight:750;font-size:.92rem}
+.hero h1{font-size:clamp(2.45rem,6vw,4.55rem);line-height:1.04;letter-spacing:-.055em;margin:12px 0 16px}
+.hero p{color:#d6e6db;max-width:490px}
+.primary,.secondary{border:1px solid transparent;border-radius:10px;padding:10px 16px}
+.primary{background:var(--lime);color:#20351b}
+.primary:hover{background:#cce979}
+.secondary{color:var(--ink);background:#fff;border-color:var(--line)}
+.secondary:hover{background:#e9f2e9}
+.hero .primary{margin-top:22px}
+.heading{margin:28px 0 12px;font-size:1.35rem;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.section-button{border:1px solid var(--line);min-height:100px;border-radius:16px;text-align:left;padding:16px;background:white;color:var(--ink)}
+.section-button:hover{border-color:var(--green);background:#edf5eb}
+.section-button span{display:block;color:var(--muted);font-size:.88rem;font-weight:650;margin-bottom:4px}
+.progress-wrap{margin-bottom:18px}
+.progress-label{display:flex;justify-content:space-between;gap:12px;font-size:.91rem;font-weight:750;margin-bottom:6px;color:var(--muted)}
+progress{display:block;width:100%;height:9px;border:0;border-radius:10px;background:#dce7dc;overflow:hidden}
+progress::-webkit-progress-bar{background:#dce7dc}
+progress::-webkit-progress-value{background:#237153}
+progress::-moz-progress-bar{background:#237153}
+.play-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.play-grid.single{grid-template-columns:minmax(0,1fr);max-width:780px;margin:auto}
+.panel{border:1px solid var(--line);background:white;border-radius:var(--radius);padding:clamp(16px,3vw,27px)}
+.passage h2,.question-title{line-height:1.2;font-size:1.35rem;letter-spacing:-.02em}
+.passage summary{cursor:pointer;font-weight:800;color:var(--green);padding:3px 0 8px}
+.passage h2{margin:7px 0 12px}
+.passage p+p,.lines p+p{margin-top:8px}
+.passage .source{font-size:.82rem;font-style:italic;color:var(--muted);overflow-wrap:anywhere;margin-top:13px}
+.blank{border-radius:4px;padding:1px 4px;background:#e0f28e;color:#20351b;font-weight:800}
+.label{font-size:.86rem;font-weight:750;color:var(--green);margin-bottom:6px}
+.question-title{margin-bottom:12px}
+.stem{white-space:pre-line;font-weight:700;margin-bottom:12px}
+.lines{margin-bottom:16px}
+.choices{display:grid;gap:8px}
+.choice{width:100%;display:flex;align-items:start;gap:11px;text-align:left;padding:10px 12px;border-radius:10px;color:var(--ink);background:#fff;border:1px solid var(--line);font-weight:550}
+.choice:not(:disabled):hover{background:#ecf4ea;border-color:#56927a}
+.letter{flex:none;border-radius:7px;background:#eaf0eb;display:grid;place-items:center;min-width:28px;min-height:28px;font-weight:800}
+.choice.correct{border-color:#4c9675;background:#e7f6eb}
+.choice.wrong{border-color:#b86861;background:#fff0ec}
+.choice.selected{border:2px solid var(--green);padding:9px 11px;background:#edf6ec}
+.choice.wrong .letter{background:#f6d7d1;color:var(--red)}
+.choice.correct .letter{background:#c4ebd0;color:#164c33}
+.feedback{margin-top:14px;background:#f2f7ee;border-radius:10px;border:1px solid #ceead2;padding:12px}
+.feedback p{margin-top:4px}
+.actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px}
+.actions .primary{margin-left:auto}
+.actions button:disabled{opacity:.55}
+[hidden]{display:none!important}
+.score{font-size:clamp(3.1rem,9vw,6rem);font-weight:850;color:var(--green);line-height:1.05;letter-spacing:-.07em;margin:8px 0}
+.results{max-width:740px;margin:auto}
+.results ul{padding-left:24px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.play-grid{grid-template-columns:1fr}.play-grid .passage{margin-bottom:0}.bar,main{padding-left:14px;padding-right:14px}.hero:after{right:-300px}.toolbar button{font-size:.84rem;padding:6px 8px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.brand{font-size:.9rem}.logo{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span class="logo">11</span><span>Tiếng Anh<br>Global Success</span></div><div class="toolbar"><button id="homeButton" hidden>Trang đầu</button><button id="soundButton" aria-pressed="false">Âm thanh: Tắt</button></div></div></header>
+<main id="app">
+<section id="home">
+ <div class="hero"><div class="kicker">HỌC KỲ I · 2026–2027</div><h1>Luyện đề Tiếng Anh 11</h1><p>57 câu từ đề ôn tập. Chọn đáp án, xem giải thích bằng tiếng Việt và luyện lại những câu chưa đúng.</p><button id="full" class="primary">Luyện toàn bộ 57 câu</button></div>
+ <h2 class="heading">Luyện theo phần</h2><div id="sections" class="grid"></div>
+</section>
+<section id="play" hidden>
+ <div class="progress-wrap"><div class="progress-label"><span id="progressLabel"></span><span id="scoreLabel"></span></div><progress id="progress" aria-label="Tiến độ luyện đề"></progress></div>
+ <div id="playGrid" class="play-grid">
+   <details open class="panel passage" id="passagePanel"><summary>Bài đọc</summary><div id="passage"></div></details>
+   <div class="panel" id="questionPanel"><p class="label" id="questionPart"></p><h2 class="question-title" id="questionTitle" tabindex="-1"></h2><p class="stem" id="stem" lang="en"></p><div class="lines" id="lines" lang="en"></div><div class="choices" id="choices" aria-label="Các phương án" lang="en"></div>
+   <div id="feedback" class="feedback" role="status" hidden><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div>
+   <div class="actions"><button id="prev" class="secondary">Câu trước</button><button id="submit" class="primary" disabled>Kiểm tra</button><button id="next" class="primary" hidden>Câu tiếp</button></div></div>
+ </div>
+</section>
+<section id="end" class="panel results" hidden><p class="label">KẾT QUẢ</p><h2 id="endTitle" tabindex="-1">Hoàn thành lượt luyện</h2><div class="score" id="endScore"></div><p id="endSummary"></p><ul id="byPart"></ul><div class="actions"><button id="again" class="secondary">Làm lại lượt này</button><button id="retry" class="primary">Luyện lại câu sai</button></div></section>
+</main>
+<script id="bank" type="application/json">{"groups": [{"title": "Smartview city – where technology meets comfort", "band": "I", "start": 1, "passage": "Discover SmartView City, a modern community designed for a sustainable and connected life.\nWhat makes us special?\n• Protecting Nature: Our factories use clean energy, resulting in less (1) ________ in rivers and soil.\n• Everyday Convenience: Our city offers (2) ________ for people of all income levels.\n• Efficient Services: The city centre is equipped (3) ________ high-speed internet and free charging stations.\n• Safe Streets: (4) ________ throughout the city, smart cameras help police respond to emergencies quickly.\n• Local Business: Shops open late (5) ________ people who work in the evening can still shop easily.\nMany residents say their neighbourhood (6) ________ cleaner and quieter than before, so new families are moving in every month.", "source": "", "questions": [{"choices": ["polluted", "pollute", "pollutant", "pollution"], "answer": 3, "explanation": "Sau “less” cần danh từ không đếm được trong ngữ cảnh này. “Pollution” là sự ô nhiễm nói chung. “Pollutant” là một chất gây ô nhiễm và thường đếm được. “Pollute” là động từ, còn “polluted” là tính từ hoặc phân từ.", "stem": "", "lines": ""}, {"choices": ["relatively affordable housing", "affordable relatively housing", "housing relatively affordable", "relatively housing affordable"], "answer": 0, "explanation": "“Relatively” (tương đối) là trạng từ, đứng trước tính từ “affordable” (có giá phải chăng). Cụm tính từ “relatively affordable” bổ nghĩa cho “housing” (nhà ở). Trật tự là trạng từ + tính từ + danh từ.", "stem": "", "lines": ""}, {"choices": ["with", "for", "to", "by"], "answer": 0, "explanation": "Dùng “be equipped with + thiết bị/tiện ích” để nói một nơi được trang bị thứ gì. Ở đây trung tâm thành phố được trang bị Internet tốc độ cao và các trạm sạc miễn phí.", "stem": "", "lines": ""}, {"choices": ["Installing", "Install", "To install", "Installed"], "answer": 3, "explanation": "Camera được lắp đặt, nên dùng phân từ quá khứ “Installed” ở đầu câu. Có thể hiểu là “Smart cameras that are installed throughout the city help …”. “Installing” sẽ khiến camera thành chủ thể thực hiện việc lắp đặt.", "stem": "", "lines": ""}, {"choices": ["although", "so that", "but", "unless"], "answer": 1, "explanation": "“So that + chủ ngữ + can + động từ” chỉ mục đích. Các cửa hàng mở muộn để người làm việc buổi tối vẫn có thể mua sắm. “Although” chỉ nhượng bộ, “but” chỉ tương phản và “unless” nêu điều kiện ngoại trừ.", "stem": "", "lines": ""}, {"choices": ["looks", "are looking", "look", "looked"], "answer": 0, "explanation": "“Their neighbourhood” là chủ ngữ số ít, nên dùng “looks”. “Look” ở đây là động từ nối, theo sau là tính từ “cleaner and quieter”. “Say” và “are moving in every month” đặt nhận xét trong bối cảnh hiện tại.", "stem": "", "lines": ""}]}, {"title": "A smarter, greener world!", "band": "I", "start": 7, "passage": "Imagine living in a city where modern technology and nature exist in harmony! Future cities will be cleaner and greener, with less air (7) ________ and more green spaces. Governments will also invest in (8) ________ to improve people's quality of life.\nEvery building will be equipped (9) ________ smart systems to save energy and water. (10) ________ by renewable energy, modern public transport will help reduce carbon emissions.\nThe city (11) ________ to be a wonderful place to live, with beautiful parks, clean streets and widely available services. Life will become more convenient and environmentally friendly (12) ________ everyone works together to protect the environment. Join us today and help build a sustainable future for generations to come!", "source": "", "questions": [{"choices": ["pollute", "pollution", "pollutant", "polluted"], "answer": 1, "explanation": "“Air pollution” là cụm cố định nghĩa là ô nhiễm không khí. “Pollution” không đếm được và phù hợp với “less”. Nếu nói số lượng các chất gây ô nhiễm, dùng “fewer air pollutants”.", "stem": "", "lines": ""}, {"choices": ["public transport systems", "transporting public systems", "public system transport", "systems public transportation"], "answer": 0, "explanation": "“Systems” là danh từ chính. Cụm “public transport” (giao thông công cộng) đứng trước để cho biết loại hệ thống mà chính phủ sẽ đầu tư.", "stem": "", "lines": ""}, {"choices": ["for", "with", "to", "about"], "answer": 1, "explanation": "“Will be equipped with smart systems” nghĩa là sẽ được trang bị các hệ thống thông minh. Giới từ “with” đi với thiết bị được trang bị.", "stem": "", "lines": ""}, {"choices": ["Powering", "Powered", "To power", "Power"], "answer": 1, "explanation": "“By renewable energy” cho biết nguồn cung cấp năng lượng. Phương tiện giao thông được cấp năng lượng, nên dùng “Powered”. Cụm đầu câu tương đương “Modern public transport that is powered by renewable energy …”.", "stem": "", "lines": ""}, {"choices": ["appear", "appearing", "appears", "are appearing"], "answer": 2, "explanation": "“The city” là chủ ngữ số ít và cần động từ chia ở hiện tại đơn. Cấu trúc “appear to be + cụm danh từ” có nghĩa là có vẻ là.", "stem": "", "lines": ""}, {"choices": ["although", "unless", "because", "whereas"], "answer": 2, "explanation": "Việc mọi người cùng bảo vệ môi trường là lý do cuộc sống trở nên thân thiện hơn với môi trường. “Because” giới thiệu lý do đó. “Although” và “whereas” tạo quan hệ đối lập, còn “unless” đảo chiều điều kiện trong ngữ cảnh này.", "stem": "", "lines": ""}]}, {"title": "Asean puppetry exchange", "band": "II", "start": 1, "passage": "Puppetry is an ancient art form across Southeast Asia, enjoyed by audiences of all ages. Although performances vary from a battle opening in Malaysia and Thailand to spoken dialogue in Indonesia, ASEAN artists still (1) ________ regional cooperation through the ASEAN Puppets Exchange Programme launched in 2014.\n• Skills & Training: Artists join (2) ________ cultural workshops during international meetups. They also practice (3) ________ traditional stories on stage before live audiences.\n• Community Support: Mentors travel across countries to (4) ________ local puppeteers in their own communities. This support helps youth (5) ________ valuable experience early in their artistic journey.\n• Growing Bonds: Collaborative projects create (6) ________ connections across member states than isolated local shows.\nJoin us today to celebrate ASEAN heritage, support local storytellers, and bring regional communities closer together! Register now for our next showcase and workshop.", "source": "", "questions": [{"choices": ["cut down on", "set up", "give off", "take on"], "answer": 1, "explanation": "Trong bốn lựa chọn, “set up” (thiết lập) diễn đạt phù hợp nhất việc xây dựng quan hệ hợp tác qua chương trình. “Cut down on” nghĩa là cắt giảm, “give off” là phát ra, “take on” là đảm nhận. Trong văn viết tự nhiên, “foster regional cooperation” cũng là cách diễn đạt phù hợp.", "stem": "", "lines": ""}, {"choices": ["much", "each", "a", "many"], "answer": 3, "explanation": "“Workshops” là danh từ đếm được số nhiều, phù hợp với “many”. “Much” đi với danh từ không đếm được, còn “each” và “a” thường đứng trước danh từ đếm được số ít.", "stem": "", "lines": ""}, {"choices": ["perform", "performing", "to perform", "performed"], "answer": 1, "explanation": "Sau động từ “practice” dùng V-ing. “Practice performing traditional stories” nghĩa là luyện trình diễn các câu chuyện truyền thống.", "stem": "", "lines": ""}, {"choices": ["represent", "coach", "cooperate", "decorate"], "answer": 1, "explanation": "“Coach local puppeteers” nghĩa là hướng dẫn, huấn luyện những người biểu diễn múa rối địa phương. Chủ ngữ là “mentors” (người hướng dẫn), nên nghĩa này hợp ngữ cảnh. Với “cooperate”, muốn nói hợp tác với ai thường cần “with”.", "stem": "", "lines": ""}, {"choices": ["make", "gain", "achieve", "hold"], "answer": 1, "explanation": "“Gain experience” là cụm từ chỉ việc tích lũy kinh nghiệm. Sau “helps youth” có thể dùng động từ nguyên mẫu “gain”. “Achieve” thường đi với mục tiêu hoặc kết quả.", "stem": "", "lines": ""}, {"choices": ["closer", "closest", "closely", "close"], "answer": 0, "explanation": "“Than” báo hiệu so sánh hơn. “Close” có dạng so sánh hơn “closer”, đứng trước “connections” để diễn tả các mối liên kết chặt chẽ hơn.", "stem": "", "lines": ""}]}, {"title": "Join the asean green youth summit 2026!", "band": "II", "start": 7, "passage": "Are you passionate about building sustainable cities of the future and fighting global warming? Come and join us in Ho Chi Minh City this year!\nWhy should you participate?\n• Meet and connect with (7) ________ young leader from every ASEAN member state.\n• Learn how to (8) ________ carbon emissions and reduce plastic waste in your daily life.\n• Become an official (9) ________ of your school to share innovative ideas on regional environmental protection.\nWhat will you do?\nDuring this 3-day event, participants will practice (10) ________ green solutions for smart cities with leading environmental experts. This is a (11) ________ inspiring opportunity for students to broaden their horizons than any other local workshop. By joining hands, you can (12) ________ a meaningful contribution to a greener and cleaner ASEAN community.\nRegister now at www.aseangreenyouth.org before December 25, 2026!", "source": "", "questions": [{"choices": ["many", "much", "each", "some"], "answer": 2, "explanation": "“Each + danh từ đếm được số ít” diễn tả từng người, phù hợp với ý giao lưu với từng lãnh đạo trẻ đến từ các nước ASEAN. “Some young leader” có thể chỉ một người nào đó chưa xác định, nhưng sắc thái ấy kém phù hợp với lời mời này.", "stem": "", "lines": ""}, {"choices": ["give off", "cut down on", "set up", "take on"], "answer": 1, "explanation": "“Cut down on carbon emissions” nghĩa là cắt giảm lượng khí thải carbon, cùng hướng với “reduce plastic waste”. “Give off” nghĩa là phát ra, nên sẽ đảo chiều ý của lời kêu gọi.", "stem": "", "lines": ""}, {"choices": ["cooperation", "communication", "contribution", "representative"], "answer": 3, "explanation": "Sau “an official” cần danh từ đếm được số ít. “Representative of your school” là người đại diện cho trường để chia sẻ ý tưởng. “Contribution” chỉ sự đóng góp, còn hai phương án kia chỉ sự hợp tác và giao tiếp.", "stem": "", "lines": ""}, {"choices": ["design", "to design", "designing", "designed"], "answer": 2, "explanation": "Dùng “practice + V-ing”. “Practice designing green solutions” nghĩa là thực hành thiết kế các giải pháp xanh.", "stem": "", "lines": ""}, {"choices": ["more", "the most", "most", "as"], "answer": 0, "explanation": "“Than any other local workshop” yêu cầu so sánh hơn. Với tính từ dài “inspiring”, dùng “more inspiring than”. “The most” là so sánh nhất, còn “as” cần mẫu “as … as”.", "stem": "", "lines": ""}, {"choices": ["do", "make", "take", "gain"], "answer": 1, "explanation": "Cụm cố định “make a contribution to + danh từ/V-ing” có nghĩa là đóng góp cho điều gì. Ở đây, “meaningful” bổ nghĩa cho “contribution”.", "stem": "", "lines": ""}]}, {"title": "Sắp xếp hội thoại, thư và đoạn văn", "band": "III", "start": 1, "passage": "", "source": "", "questions": [{"choices": ["a – c – b", "c – b – a", "b – a – c", "c – a – b"], "answer": 3, "explanation": "Lan hỏi ý kiến ở c (“what do you think?”). Nam trả lời ở a (“In my opinion”). Lan hưởng ứng ở b (“Exactly!”).", "stem": "", "lines": "a. Nam: In my opinion, it's a great way for students to learn about the culture and traditions of other ASEAN countries.\nb. Lan: Exactly! I'm sure we'll make new friends and understand our neighbours better.\nc. Lan: Nam, what do you think about our school's plan to celebrate ASEAN Day with a cultural festival?"}, {"choices": ["c – b – a", "a – c – b", "b – a – c", "b – c – a"], "answer": 1, "explanation": "a là câu hỏi “Do you think …?”. c trả lời trực tiếp “Yes, I do” và nêu các lợi ích. b dùng “I agree” để đồng tình rồi bổ sung lợi ích về hòa bình và ổn định.", "stem": "", "lines": "a. Linda: Do you think Viet Nam benefits from being a member of ASEAN?\nb. Linda: I agree. Regional cooperation also helps keep Southeast Asia peaceful and stable.\nc. Ann: Yes, I do. Membership helps Viet Nam develop trade, tourism and cultural exchange with other countries."}, {"choices": ["b – c – a", "c – a – b", "b – a – c", "a – b – c"], "answer": 0, "explanation": "b đặt câu hỏi về ích lợi của việc học một ngôn ngữ ASEAN khác. c trả lời và giải thích. a dùng “That makes sense” để phản hồi, rồi nêu dự định cá nhân.", "stem": "", "lines": "a. Nam: That makes sense, Ms. Lan. I'll start with Thai or Malay next year.\nb. Nam: Ms. Lan, would you say learning another ASEAN language is useful for students like us?\nc. Ms. Lan: In my opinion, it is. It helps us communicate with people from other ASEAN countries more easily."}, {"choices": ["b – a – e – c – d", "c – b – d – a – e", "b – d – a – e – c", "b – a – d – c – e"], "answer": 3, "explanation": "b hỏi cách chuẩn bị, a nêu bước đầu (“First”), d hỏi bước sau khi thu gom, c hướng dẫn rửa và mang chai đến phòng mỹ thuật. e tán thành và đề nghị rủ các bạn cùng tham gia.", "stem": "", "lines": "a. Nam: First, we need to collect used plastic bottles from every classroom around the school.\nb. Mai: What should we do to prepare for our school campaign on global warming this week?\nc. Nam: After collecting them, remember to wash them thoroughly and bring them to the art club room.\nd. Mai: Got it. What should we do next after gathering all the bottles?\ne. Mai: That sounds like a great plan! Let’s ask other classmates to join us in making plant pots from them for the campaign this afternoon."}, {"choices": ["c – a – b – e – d", "b – c – e – d – a", "c – d – e – b – a", "c – a – e – d – b"], "answer": 0, "explanation": "c giới thiệu mục tiêu tiết kiệm điện. a đáp bằng bước đầu. b hỏi về quần áo ướt, rồi “them” ở e chỉ chính số quần áo ấy. d xác nhận sẽ làm theo và kết thúc hội thoại.", "stem": "", "lines": "a. Chloe: First, make sure you turn off the air conditioner and close the curtains before sunset to save energy.\nb. Ryan: Got it. What should I do with the wet clothes instead of using the electric dryer?\nc. Ryan: Our parents want to cut down on electricity consumption to reduce carbon emissions. How should we start?\nd. Ryan: Great, I will follow these simple steps right away!\ne. Chloe: Next, hang them on the balcony to dry in the fresh air, and remember to unplug unused devices."}, {"choices": ["e – a – d – c – b", "e – c – d – a – b", "e – c – a – d – b", "c – d – a – e – b"], "answer": 1, "explanation": "e nêu vấn đề dùng quá nhiều chai nhựa. c đề xuất mang bình cá nhân và đặt điểm tiếp nước. d chỉ ra khách có thể quên bình. a mở bằng “In that case” để đưa giải pháp cốc tái sử dụng. b đồng ý.", "stem": "", "lines": "a. Ethan: In that case, let’s borrow reusable cups from the community hall and place a return basket at each station.\nb. Nora: Perfect. That keeps everyone hydrated and reduces plastic waste effectively.\nc. Ethan: We can ask runners to bring their own bottles and set up two refill points near the gate.\nd. Nora: Good idea, but visitors may forget to bring theirs, especially children watching the race.\ne. Nora: The charity run is on Sunday, and it may be hot. How can we avoid using too many plastic bottles?"}, {"choices": ["c – a – e – d – b", "e – c – a – d – b", "c – e – a – d – b", "c – e – d – a – b"], "answer": 2, "explanation": "c nêu mục đích viết thư. e giới thiệu phẩm chất. a dùng “Furthermore” để bổ sung kinh nghiệm phù hợp. d cho biết thời gian rảnh, b mời liên hệ và khép thư.", "stem": "", "lines": "Dear Green Beach Clean-up Team,\na. Furthermore, my experience in several tree-planting campaigns at school has taught me how to work effectively in a team under tight deadlines.\nb. Please let me know if you need any further information, and I look forward to hearing from you soon.\nc. Keeping our local coastline clean is a cause I deeply care about, so I am writing to apply for your Green Beach Clean-up campaign.\nd. Sunday mornings are completely free for me, which means I can attend all the pre-event training sessions.\ne. As an energetic and environmentally conscious student, I am always willing to take on physically demanding tasks.\nBest regards,"}, {"choices": ["d – b – a – c – e", "b – a – d – c – e", "b – d – c – a – e", "b – d – a – c – e"], "answer": 3, "explanation": "b mở thư bằng lý do ứng tuyển. d nêu các phẩm chất. a minh họa bằng việc kèm em học và dùng “these skills” để nối với d. c báo lịch, e nhắc hồ sơ đính kèm và mong được trao đổi.", "stem": "", "lines": "Dear Volunteer Recruitment Team,\na. For example, helping my younger cousins with their English and Maths homework every evening has strengthened these skills and taught me how to work patiently with young learners.\nb. I am writing to apply for the volunteer teaching assistant position after seeing your charity centre’s notice on our school board.\nc. Any Tuesday or Thursday evening would be convenient for me to attend an interview or start teaching.\nd. I believe that patience, creativity, and genuine enthusiasm are essential qualities when working with young learners.\ne. I have also attached my brief resume and would be grateful for the opportunity to discuss my application in person.\nYours sincerely,"}, {"choices": ["b – d – a – c – e", "b – a – d – c – e", "d – b – a – c – e", "b – d – c – a – e"], "answer": 0, "explanation": "b nêu mục đích viết thư. d giới thiệu kỹ năng tổ chức. a dùng “For example” và “these skills” để minh họa ngay bằng kinh nghiệm hội chợ. c cho biết lịch phỏng vấn, e kết bằng lời cảm ơn.", "stem": "", "lines": "Dear Sophie,\na. For example, helping to raise funds and sell tickets at last year's school charity fair helped me develop these skills through practical experience in event management.\nb. I am writing to express my keen interest in becoming a volunteer for your upcoming Charity Music Night.\nc. I am available for either an online or an in-person interview whenever your recruitment team finds convenient.\nd. Your organization’s efforts to support poor patients are truly admirable, and I believe my strong organizational skills would make me a valuable addition to your crew.\ne. Thank you very much for your time and consideration."}, {"choices": ["c – e – b – a – d", "c – b – a – e – d", "e – c – b – a – d", "c – a – e – b – d"], "answer": 0, "explanation": "c giới thiệu chương trình. e dùng “Indeed” để dẫn chứng hoạt động tình nguyện. b dùng “Furthermore” để bổ sung lợi ích. a thừa nhận khó khăn và nêu giá trị của việc vượt qua khó khăn. “In short” ở d báo câu kết.", "stem": "", "lines": "a. While cross-cultural differences and language barriers can initially pose challenges for young participants, overcoming them builds true resilience.\nb. Furthermore, working directly on community projects enables these volunteers to gain practical leadership skills and broaden their regional perspectives.\nc. Participating in the ASEAN Youth Volunteer Programme offers students a transformative opportunity to contribute to regional development.\nd. In short, such initiatives are vital for nurturing a new generation of well-rounded, globally minded ASEAN citizens.\ne. Indeed, through annual exchanges, thousands of youths have collaborated to address pressing issues like climate change and rural education."}, {"choices": ["b – d – a – e – c", "b – a – d – e – c", "a – b – d – c – e", "b – a – e – d – c"], "answer": 1, "explanation": "b nêu vai trò của giao lưu văn hóa. a dẫn ví dụ bằng “For instance”. d dùng “these events” để nói tiếp về lễ hội và triển lãm. e nêu hệ quả (“Consequently”), rồi c tổng kết tác động dài hạn (“Ultimately”).", "stem": "", "lines": "a. For instance, traditional music festivals and art exhibitions allow citizens from member states to appreciate the rich heritage of their neighbors.\nb. Cultural exchange programs play an indispensable role in strengthening solidarity among the ten ASEAN nations.\nc. Ultimately, this mutual understanding lays a solid foundation for long-term peace and regional stability.\nd. Beyond merely showcasing artistic traditions, these events also encourage open dialogue and dispel common cultural stereotypes.\ne. Consequently, people feel a stronger sense of belonging to a unified community despite their diverse backgrounds."}, {"choices": ["a – e – c – b – d", "b – a – c – e – d", "a – b – e – c – d", "b – a – e – c – d"], "answer": 3, "explanation": "b giới thiệu Việt Nam và cam kết khi gia nhập ASEAN. a và e nối trực tiếp hai nhóm đóng góp của Việt Nam, với “In addition” ở e. c bổ sung kết quả kinh tế trong bối cảnh khó khăn. d dùng “Therefore” để rút ra nhận định. Phương án B cũng có thể đọc được, nhưng D nhóm các hành động chủ động ở a và e liền nhau.", "stem": "", "lines": "a. Not only has the country actively promoted regional economic integration, but it has also taken the lead in environmental protection initiatives.\nb. Since joining ASEAN in 1995, Viet Nam has consistently demonstrated its commitment as a proactive and responsible member state.\nc. Despite facing complex global economic fluctuations, Viet Nam has maintained steady growth, thereby contributing to the bloc's overall prosperity.\nd. Therefore, Viet Nam's voice carries significant weight in shaping the future direction of the ASEAN Community.\ne. In addition, by hosting major summits, the nation has successfully fostered consensus on key security and trade agreements."}, {"choices": ["b – a – c – d – e", "b – d – a – c – e", "b – c – a – e – d", "b – e – d – c – a"], "answer": 0, "explanation": "b nêu ý chung về công nghệ đô thị. a giới thiệu cảm biến thu thập dữ liệu, c dùng “these collected … figures” để nói cách sử dụng dữ liệu. d chuyển sang thu gom rác tự động, e tổng kết lợi ích chung.", "stem": "", "lines": "a. Smart sensors installed along major roads will continuously gather real-time data on traffic flow and local air quality.\nb. Cities of the future are expected to rely heavily on advanced technologies to improve urban residents' overall quality of life.\nc. Using these collected traffic and air-quality figures, city authorities can ease severe traffic congestion and alert citizens about dangerous pollution levels.\nd. After addressing traffic and air-quality problems through data analysis, cities will also benefit from automated underground waste collection systems, which will keep residential neighborhoods much cleaner.\ne. Integrating such intelligent technological upgrades into daily infrastructure will create a safer, cleaner, and far more efficient living environment."}, {"choices": ["b – a – d – c – e", "b – e – a – d – c", "b – c – a – d – e", "b – d – c – a – e"], "answer": 2, "explanation": "b nêu tình trạng thiếu không gian xanh. “This shortage” ở c chỉ vấn đề đó và giới thiệu giải pháp. a mô tả thiết kế cụ thể. d nêu lợi ích môi trường của các vườn trên cao, e kết bằng lợi ích sức khỏe.", "stem": "", "lines": "a. Within these nature-integrated high-rise designs, lush trees will be planted on building rooftops and balconies to beautify the concrete landscape and naturally cool down interiors.\nb. Rapidly expanding modern cities are currently facing a serious shortage of green spaces due to ongoing construction and population growth.\nc. To address this shortage of green spaces, urban planners are designing future neighborhoods with nature integrated directly into high-rise architecture.\nd. These elevated vertical forests and roof gardens will absorb harmful carbon dioxide while supplying fresh air for city dwellers.\ne. Living surrounded by greenery in such eco-friendly residential areas will significantly boost citizens' long-term mental and physical health."}, {"choices": ["b – d – a – c – e", "b – a – c – d – e", "b – c – d – a – e", "b – e – d – c – a"], "answer": 1, "explanation": "b nêu mục tiêu của giao thông tương lai. a giới thiệu xe buýt điện và tàu tự lái. “These newly introduced …” ở c nhắc lại hai phương tiện đó. d thêm giải pháp đi bộ và đi xe đạp. e kết bằng tác động của việc giảm xe cá nhân.", "stem": "", "lines": "a. Electric buses and self-driving trains will gradually replace traditional petrol-powered vehicles to cut down on harmful urban emissions.\nb. Future urban transport networks will be carefully designed to become both environmentally sustainable and highly convenient for daily travel.\nc. These newly introduced electric buses and self-driving trains will also be integrated into a single smart mobility platform, allowing commuters to reserve seats and pay for their journeys.\nd. Beyond these electric public transport options, wider pedestrian zones and protected cycle paths will further encourage local residents to leave their private cars at home.\ne. Having fewer personal vehicles on city roads will make busy urban centers noticeably quieter and much safer for walkers."}]}, {"title": "Smarter Bus Travel in Riverton", "band": "IV", "start": 1, "passage": "People often imagine the city of the future as a place full of new buildings. In the fictional city of Riverton, a pilot project shows how technology can improve a service that residents already use. On two busy bus routes, people used to arrive at a stop without knowing how long they would have to wait. (1) ________. They can now check the expected arrival time on digital signs at selected stops. They can also search by route number on their phones.\nThe system uses small devices (2) ________ to send each vehicle’s location to the control centre. Having access to live updates from several bus routes (3) ________ it easier for passengers to decide when to leave home. The project team uses the same data to find out where delays occur, to adjust timetables and (4) ________.\nThe project team knows that better information cannot remove all traffic delays. (5) ________, the team will keep providing live updates because they help passengers plan around delays. The city will also keep the screens at bus stops so that people without smartphones can get the same information.", "source": "Adapted from Transport for London, “Live bus arrivals”, tfl.gov.uk/help-with-travel/ways-to-travel/live-bus-arrivals.", "questions": [{"choices": ["As a result, the city stopped running buses on both routes", "The project replaced the screens with printed timetables", "To address this problem, the city began sharing live bus information", "The city decided to publish bus safety rules on its website"], "answer": 2, "explanation": "“This problem” chỉ việc hành khách không biết phải đợi bao lâu. Việc chia sẻ thông tin xe buýt theo thời gian thực dẫn tự nhiên đến câu sau về bảng điện tử và điện thoại.", "stem": "", "lines": ""}, {"choices": ["fitted to the buses", "are fitted to the buses", "which fitting to the buses", "fit them to the buses"], "answer": 0, "explanation": "“Fitted to the buses” rút gọn từ “that are fitted to the buses”, bổ nghĩa cho “small devices”. Động từ chính của mệnh đề đã là “uses”. “Are fitted” cần đại từ quan hệ để tạo mệnh đề phụ.", "stem": "", "lines": ""}, {"choices": ["make", "are making", "have made", "makes"], "answer": 3, "explanation": "Toàn bộ cụm V-ing “Having access to live updates from several bus routes” làm chủ ngữ số ít. “Routes” nằm trong cụm giới từ và không quyết định dạng động từ. Cấu trúc là “makes it easier for somebody to do something”.", "stem": "", "lines": ""}, {"choices": ["giving drivers feedback on recurring delays", "to give drivers feedback on recurring delays", "drivers receive feedback on recurring delays", "given drivers feedback on recurring delays"], "answer": 1, "explanation": "Dùng cấu trúc song song “to find out …, to adjust … and to give …” để nêu ba cách dùng dữ liệu. “Give drivers feedback” nghĩa là cung cấp phản hồi cho tài xế.", "stem": "", "lines": ""}, {"choices": ["Although no buses run on the two routes any longer", "Because the team has decided to stop sharing these updates", "Even if traffic delays continue on the two routes", "As soon as the project stops collecting all bus location data"], "answer": 2, "explanation": "“Even if” nghĩa là ngay cả khi. Dù tình trạng trễ vẫn tiếp diễn, thông tin theo thời gian thực giúp hành khách chủ động sắp xếp. Các phương án còn lại xung đột với việc nhóm tiếp tục cung cấp thông tin.", "stem": "", "lines": ""}]}, {"title": "Urbanisation", "band": "V", "start": 1, "passage": "Urbanisation is the growth in the number of people living in towns and cities. Today, more than half of the world’s population lives in urban areas, and this figure is expected to keep rising, especially in Asia and Africa. Urbanisation happens for two main reasons. One is natural increase, when births outnumber deaths. The other is migration from rural areas: people are pushed out of the countryside by poverty and limited opportunities, and pulled towards cities by jobs, schools and better services.\nCity life offers many advantages. When people and resources are gathered in one place, businesses, science and technology can develop faster, which helps to <u>stimulate<\/u> the national economy. <u>Because people live close together, it is cheaper for the government to supply them with basic services such as clean water and electricity.<\/u> City residents also have better access to hospitals, universities and cultural activities.\nHowever, when cities grow too quickly without proper planning, serious problems appear. In developing countries, about a third of urban residents live in slums, where small houses are built close together with poor materials. These areas often have <u>inadequate<\/u> water supplies and little or no sanitation, so rubbish and waste are left in streets and rivers. Smoke from vehicles and factories also pollutes the air, harming residents’ health.\nUrbanisation affects food supplies and society as well. As people move to cities, <u>they<\/u> usually buy their food instead of growing their own crops, which makes them more affected by rising prices. At the same time, farmland is lost to new buildings, putting more pressure on rural farmers. Overcrowding and low incomes may also lead to crime and make residents feel unsafe. Therefore, careful planning is essential if cities are to remain good places to live.", "source": "Adapted from The Open University, OpenLearn Create, “Urbanisation: Trends, Causes and Effects”.", "questions": [{"choices": ["limited", "unsafe", "sufficient", "irregular"], "answer": 2, "explanation": "“Inadequate” nghĩa là không đủ. Trái nghĩa là “sufficient” (đủ). “Limited” gần với ý thiếu hoặc bị hạn chế, còn “unsafe” và “irregular” nói về độ an toàn và tính đều đặn.", "stem": "The word “inadequate” in paragraph 3 is OPPOSITE in meaning to ________.", "lines": ""}, {"choices": ["encourage", "control", "replace", "measure"], "answer": 0, "explanation": "“Stimulate the national economy” là thúc đẩy nền kinh tế. “Encourage” gần nghĩa nhất khi nói về việc tạo điều kiện để nền kinh tế phát triển. Ba từ còn lại mang nghĩa kiểm soát, thay thế và đo lường.", "stem": "The word “stimulate” in paragraph 2 could be best replaced by ________.", "lines": ""}, {"choices": ["cities", "people moving to cities", "their own crops", "rising prices"], "answer": 1, "explanation": "Trong “As people move to cities, they usually buy their food”, chủ thể mua thức ăn là những người chuyển đến thành phố. “Cities” là địa điểm đến trong mệnh đề đầu.", "stem": "The word “they” in paragraph 4 refers to ________.", "lines": ""}, {"choices": ["have recently moved there from other countries", "work in factories and on construction sites", "suffer from diseases caused by dirty water", "live in slums with poor housing conditions"], "answer": 3, "explanation": "Đoạn 3 cho biết khoảng một phần ba cư dân đô thị ở các nước đang phát triển sống trong khu ổ chuột. Chi tiết nhà nhỏ, dựng sát nhau, vật liệu kém xác nhận “poor housing conditions”.", "stem": "According to paragraph 3, a third of city dwellers in developing countries ________.", "lines": ""}, {"choices": ["The government spends more money on basic services in crowded cities.", "People living close together have to pay more for water and electricity.", "Providing basic services costs less when people live near one another.", "Basic services such as water and electricity attract people to live together."], "answer": 2, "explanation": "“It is cheaper … to supply” tương đương “providing … costs less”, còn “live close together” tương đương “live near one another”. C giữ đúng ý cả về chi phí lẫn điều kiện dân cư sống gần nhau.", "stem": "Which of the following best paraphrases the underlined sentence in paragraph 2?", "lines": ""}, {"choices": ["explaining what urbanisation is and why it happens", "comparing life in cities with life in the countryside", "describing the problems caused by rapid urban growth", "suggesting ways to reduce migration to big cities"], "answer": 0, "explanation": "Đoạn 1 mở đầu bằng định nghĩa đô thị hóa, sau đó trình bày hai nguyên nhân là gia tăng dân số tự nhiên và di cư từ nông thôn. Đây là câu hỏi về chức năng của cả đoạn.", "stem": "In paragraph 1, the writer is ________.", "lines": ""}, {"choices": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "answer": 3, "explanation": "Ngay đầu đoạn 4 có cụm “affects food supplies”. Đoạn này giải thích việc cư dân chuyển sang mua thức ăn và diện tích đất nông nghiệp bị thu hẹp.", "stem": "In which paragraph does the writer mention how urbanisation affects food supplies?", "lines": ""}, {"choices": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "answer": 1, "explanation": "Câu chủ đề đoạn 2 là “City life offers many advantages”. Ví dụ gồm kinh tế phát triển nhanh hơn, chi phí cung cấp dịch vụ thấp hơn và việc tiếp cận bệnh viện, trường đại học dễ hơn.", "stem": "In which paragraph does the writer discuss the advantages of living in cities?", "lines": ""}]}, {"title": "Ocean warming", "band": "VI", "start": 1, "passage": "The ocean is often imagined as a distant background to climate change, yet it functions as one of the planet’s most important climate regulators by absorbing a much larger share of excess heat than the atmosphere and serving as a silent archive of global warming.\nThis process is not simply a matter of the sea becoming warmer. Because water stores heat more effectively than air, the ocean can absorb and retain enormous amounts of energy. This thermal capacity may obscure the speed of climate change at the surface, giving the false impression that warming is less severe than it really is. However, stored ocean heat is not passive. Currents redistribute it across regions and depths, changing the conditions on which marine ecosystems and human communities depend.\nThe consequences are not confined to the open sea. [I] Marine heatwaves can weaken coral reefs and disrupt fish migration, reducing the stability of food webs. [II] Warmer water also expands, contributing to sea level rise, while higher ocean temperatures can supply additional energy to storms before they reach land. [III] For coastal communities, these processes may appear as declining catches, damaged tourism, higher insurance costs and repeated flooding. [IV] The significance of ocean warming is therefore not only environmental but also economic and political.\nScientific monitoring is essential, but it is not sufficient. Satellites, autonomous floats and ocean models allow researchers to identify warming patterns that would otherwise remain invisible. Better knowledge of ocean warming matters only when it is converted into decisions that reduce risk. Governments must reduce emissions while strengthening coastal adaptation through restored wetlands, safer zoning and early warning systems. Yet adaptation policies also raise questions of fairness. If <u>they<\/u> are designed mainly to protect high-value property, poorer residents may be left with the greatest exposure to flooding, heat and displacement.", "source": "Adapted from https://science.nasa.gov/earth/explore/the-ocean-and-climate-change/.", "questions": [{"choices": ["Water can store heat more effectively than air.", "The ocean can absorb and retain large amounts of energy.", "Currents can redistribute stored heat across regions and depths.", "Deeper ocean layers are warming faster than surface waters in most regions."], "answer": 3, "explanation": "Đoạn 2 nêu rõ cả ba ý A, B và C. “Across regions and depths” cho biết dòng biển phân phối lại nhiệt theo khu vực và độ sâu. Đoạn văn không so sánh tốc độ ấm lên của tầng sâu với mặt biển ở phần lớn khu vực.", "stem": "According to paragraph 2, which of the following is NOT mentioned?", "lines": ""}, {"choices": ["adaptation policies", "restored wetlands", "early warning systems", "poorer residents"], "answer": 0, "explanation": "Câu ngay trước “If they are designed …” nhắc đến “adaptation policies”. Chính các chính sách này có thể được thiết kế để ưu tiên tài sản có giá trị cao. “Poorer residents” là những người chịu rủi ro trong phần sau của câu.", "stem": "The word “they” in paragraph 4 refers to ________.", "lines": ""}, {"choices": ["[I]", "[II]", "[III]", "[IV]"], "answer": 2, "explanation": "“Therefore” nối các biến động vừa nêu như nước biển dâng và bão mạnh hơn với hậu quả ở ven biển. Vị trí [III] đặt câu chuyển ngay trước các ví dụ “For coastal communities …”.", "stem": "Where in paragraph 3 does the following sentence best fit?\n“Oceanic disruptions can therefore develop into direct coastal threats.”", "lines": ""}, {"choices": ["Marine heatwaves mainly affect coral reefs, while coastal communities are protected from most ocean changes.", "Ocean warming produces environmental changes that can develop into economic and safety risks for coastal communities.", "Warmer water causes sea level rise, but its effects on storms and human livelihoods remain uncertain.", "Coastal economies are damaged mostly because tourism depends more on weather than on marine ecosystems."], "answer": 1, "explanation": "Đoạn 3 đi từ tác động lên hệ sinh thái, mực nước và bão đến rủi ro về đánh bắt, du lịch, chi phí bảo hiểm và ngập lụt. B khái quát đủ chuỗi tác động này mà không thêm giả định.", "stem": "Which of the following best summarises paragraph 3?", "lines": ""}, {"choices": ["How Modern Routines Shape Teenagers’ Health Choices", "Advanced Technologies for Monitoring Marine Heatwaves", "The Economic Costs of Coastal Flooding and Tourism Loss", "Ocean Warming: Hidden Impacts and Policy Challenges"], "answer": 3, "explanation": "Toàn bài giải thích đại dương hấp thụ và phân phối nhiệt, các hệ quả khó thấy đối với hệ sinh thái và con người, rồi bàn về giám sát, ứng phó và công bằng. B và C chỉ bao quát một khía cạnh hẹp.", "stem": "Which of the following would be the best title for the passage?", "lines": ""}]}], "sections": {"I": "Điền từ trong quảng cáo", "II": "Điền từ trong tờ thông tin", "III": "Sắp xếp câu", "IV": "Điền câu và cụm từ trong đoạn văn", "V": "Đọc hiểu về đô thị hóa", "VI": "Đọc hiểu về đại dương ấm lên"}}</script>
+<script>
+'use strict';
+const {groups, sections} = JSON.parse(document.getElementById('bank').textContent);
+const letters = 'ABCD';
+const $ = (id) => document.getElementById(id);
+const questionBank = groups.flatMap((group) => group.questions.map((question, index) => ({
+  ...question, group, number: group.start + index
+})));
+let run = [];
+let current = 0;
+let records = [];
+let selection = null;
+let sound = false;
+let audioContext;
+
+function show(screen) {
+  for (const id of ['home','play','end']) $(id).hidden = id !== screen;
+  $('homeButton').hidden = screen === 'home';
+}
+function start(items) {
+  run = items;
+  current = 0;
+  records = items.map(() => null);
+  selection = null;
+  show('play');
+  $('passagePanel').open = true;
+  render();
+}
+function scrollAndFocus(id) {
+  window.scrollTo(0, 0);
+  $(id).focus({preventScroll:true});
+}
+function node(tag, content, className) {
+  const element = document.createElement(tag);
+  element.textContent = content;
+  if (className) element.className = className;
+  return element;
+}
+function accepted(question, index) {
+  return index === question.answer || (question.group.band === 'III' && question.number === 12 && index === 1);
+}
+function buildPassage(question) {
+  const {passage, title, source} = question.group;
+  $('passagePanel').hidden = !passage;
+  $('playGrid').classList.toggle('single', !passage);
+  $('passage').replaceChildren();
+  if (!passage) return;
+  const content = $('passage');
+  content.lang = 'en';
+  content.append(node('h2', title));
+  for (const line of passage.split('\n')) {
+    const paragraph = node('p','');
+    for (const part of line.split(/(<u>.*?<\/u>|\(\d+\) ________)/g)) {
+      if (part.startsWith('<u>')) paragraph.append(node('u',part.slice(3,-4)));
+      else if (part === '(' + question.number + ') ________') paragraph.append(node('mark', part,'blank'));
+      else paragraph.append(document.createTextNode(part));
+    }
+    content.append(paragraph);
+  }
+  if (source) content.append(node('p',source,'source'));
+}
+function updateAnswers() {
+  const question = run[current];
+  const record = records[current];
+  const answered = record !== null;
+  Array.from($('choices').children).forEach((button, index) => {
+    button.classList.toggle('selected', !answered && selection === index);
+    button.classList.toggle('correct', answered && (index === question.answer || (record.index === index && record.correct)));
+    button.classList.toggle('wrong', answered && record.index === index && !record.correct);
+    button.setAttribute('aria-pressed', String(answered ? record.index === index : selection === index));
+    button.disabled = answered;
+  });
+  const finished = records.filter(Boolean);
+  $('progress').value = finished.length;
+  $('scoreLabel').textContent = 'Đúng ' + finished.filter((item) => item.correct).length + '/' + finished.length;
+  $('submit').hidden = answered;
+  $('submit').disabled = selection === null;
+  $('next').hidden = !answered;
+  $('next').textContent = current === run.length - 1 ? 'Xem kết quả' : 'Câu tiếp';
+  $('feedback').hidden = !answered;
+  if (answered) {
+    const alternative = record.correct && record.index !== question.answer;
+    $('feedbackTitle').textContent = alternative
+      ? 'Chấp nhận ' + letters[record.index] + ' · Ưu tiên ' + letters[question.answer]
+      : (record.correct ? 'Chính xác! · ' : 'Đáp án · ') + letters[question.answer] + '. ' + question.choices[question.answer];
+    $('feedbackText').textContent = question.explanation;
+  }
+}
+function render() {
+  const question = run[current];
+  $('progress').max = run.length;
+  $('progressLabel').textContent = 'Câu ' + (current + 1) + '/' + run.length + ' trong lượt luyện';
+  $('questionPart').textContent = 'Phần ' + question.group.band + ' · ' + sections[question.group.band];
+  $('questionTitle').textContent = 'Câu ' + question.number;
+  $('stem').textContent = question.stem || (question.group.passage ? 'Chọn phương án phù hợp cho chỗ trống (' + question.number + ').' : 'Chọn thứ tự đúng.');
+  $('stem').lang = question.stem ? 'en' : 'vi';
+  $('lines').replaceChildren(...(question.lines ? question.lines.split('\n').map((line) => node('p',line)) : []));
+  $('choices').replaceChildren(...question.choices.map((choice, index) => {
+    const button = node('button','','choice');
+    button.append(node('span',letters[index],'letter'),node('span',choice));
+    button.onclick = () => { selection = index; updateAnswers(); };
+    return button;
+  }));
+  $('prev').disabled = current === 0;
+  buildPassage(question);
+  updateAnswers();
+  scrollAndFocus('questionTitle');
+}
+function playTone(correct) {
+  if (!sound) return;
+  try {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    audioContext ??= new Context();
+    audioContext.resume().catch(() => {});
+    const tone = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const time = audioContext.currentTime;
+    tone.frequency.setValueAtTime(correct ? 550 : 205,time);
+    tone.frequency.setValueAtTime(correct ? 740 : 165,time+.10);
+    gain.gain.setValueAtTime(.07,time);
+    gain.gain.exponentialRampToValueAtTime(.001,time+.22);
+    tone.connect(gain).connect(audioContext.destination);
+    tone.start(time);
+    tone.stop(time+.24);
+  } catch {}
+}
+function finish() {
+  const right = records.filter((item) => item.correct).length;
+  const missed = run.filter((_, index) => !records[index].correct);
+  $('endScore').textContent = right + '/' + run.length;
+  $('endSummary').textContent = missed.length ? 'Còn ' + missed.length + ' câu cần ôn lại.' : 'Em đã trả lời đúng tất cả các câu trong lượt này.';
+  $('byPart').replaceChildren();
+  for (const band of Object.keys(sections)) {
+    const indices = run.map((item, index) => item.group.band === band ? index : -1).filter((index) => index >= 0);
+    if (indices.length) $('byPart').append(node('li','Phần ' + band + ' · ' + indices.filter((index) => records[index].correct).length + '/' + indices.length + ' câu đúng'));
+  }
+  $('retry').hidden = !missed.length;
+  $('retry').onclick = () => start(missed);
+  $('again').onclick = () => start(run);
+  show('end');
+  scrollAndFocus('endTitle');
+}
+$('soundButton').onclick = () => {
+  sound = !sound;
+  $('soundButton').setAttribute('aria-pressed', String(sound));
+  $('soundButton').textContent = 'Âm thanh: ' + (sound ? 'Bật' : 'Tắt');
+  if (sound) playTone(true);
+};
+$('homeButton').onclick = () => {
+  show('home');
+  window.scrollTo(0,0);
+  $('full').focus({preventScroll:true});
+};
+$('submit').onclick = () => {
+  if (selection === null || records[current]) return;
+  const correct = accepted(run[current],selection);
+  records[current] = {index:selection, correct};
+  updateAnswers();
+  playTone(correct);
+  $('next').focus({preventScroll:true});
+};
+$('next').onclick = () => {
+  if (current + 1 === run.length) { finish(); return; }
+  current++;
+  selection = null;
+  render();
+};
+$('prev').onclick = () => {
+  if (!current) return;
+  current--;
+  selection = null;
+  render();
+};
+$('full').onclick = () => start(questionBank);
+for (const [band, label] of Object.entries(sections)) {
+  const items = questionBank.filter((item) => item.group.band === band);
+  const button = node('button','','section-button');
+  button.append(node('span','Phần ' + band + ' · ' + items.length + ' câu'),document.createTextNode(label));
+  button.onclick = () => start(items);
+  $('sections').append(button);
+}
+</script>
+</body>
+</html>
